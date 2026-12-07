@@ -15,7 +15,7 @@ uses
 {$ELSE}
   System.Classes, System.SysUtils,
 {$ENDIF}
-  uStylePage, uStyleStepper, uStyleList, uStylePlatform, uRolandMidiView, uRolandMidiSetup,
+  uStylePage, uStyleStepper, uStyleList, uStylePlatform, uRolandMidiView, uRolandChannel,
   uDr202SysEx, uDr202Session, uDr202Page;
 
 type
