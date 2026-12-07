@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "cmd.exe",
+      "args": ["/d", "/c"]
+    }
+  },
+  "tasks": [
+    {
+      "label": "Delphi: Build Win64 Debug",
+      "type": "shell",
+      "command": "call \"C:\\Program Files (x86)\\Embarcadero\\Studio\\37.0\\bin64\\rsvars64.bat\" && msbuild DR202.dproj /t:Build /p:Config=Debug /p:Platform=Win64 /v:minimal",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Delphi: Build Win64 Release",
+      "type": "shell",
+      "command": "call \"C:\\Program Files (x86)\\Embarcadero\\Studio\\37.0\\bin64\\rsvars64.bat\" && msbuild DR202.dproj /t:Build /p:Config=Release /p:Platform=Win64 /v:minimal",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lazarus: lazbuild",
+      "type": "shell",
+      "command": "lazbuild DR202.lpi",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
