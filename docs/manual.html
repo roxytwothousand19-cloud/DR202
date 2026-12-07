@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DR-202 Editor manual - roxyroxstar</title>
+  <meta name="description" content="Short manual for the DR-202 Editor: connecting, backups, the data view and playing the unit." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>DR-202 Editor: manual</h1>
+  <p class="tagline">What the editor does and how to use it.</p>
+</header>
+
+<main>
+  <p>The editor backs up a Boss DR-202 Dr. Groove to your computer and controls it live over MIDI.
+     It cannot edit a kit or pattern by name: the DR-202 only transfers whole blocks of data, and
+     Roland does not document what is inside them.</p>
+  <p><b>It has not been tested on a real DR-202 yet.</b> Make and save a full backup before you send
+     anything back.</p>
+
+  <ul class="plain">
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#controls">Using the controls</a></li>
+    <li><a href="#backup">Backup</a>, <a href="#data">Data</a>, <a href="#play">Play</a></li>
+    <li><a href="#trouble">If it does not work</a></li>
+  </ul>
+
+  <h2 id="start">Getting started</h2>
+  <p>Connect your MIDI interface both ways: interface <b>OUT</b> to DR-202 <b>IN</b>, and DR-202
+     <b>OUT</b> to interface <b>IN</b>. The editor opens on the <b>MIDI</b> page:</p>
+  <ul class="plain">
+    <li>Choose <b>MIDI IN</b> and <b>MIDI OUT</b>. <b>PORTS</b> reads the list of ports again.</li>
+    <li>Set <b>SYS EXCLUS</b> and the drum, bass and ext <b>channels</b> the same as on the DR-202.</li>
+    <li>Click <b>CONNECT</b>. The check screen shows whether the DR-202 answers.</li>
+  </ul>
+  <p>The editor remembers these settings and connects by itself the next time.</p>
+  <div class="shots one">
+    <figure><a href="img/dr202-midi-setup.png"><img src="img/dr202-midi-setup.png" alt="MIDI page" loading="lazy" /></a></figure>
+  </div>
+
+  <h2 id="controls">Using the controls</h2>
+  <ul class="plain">
+    <li><b>Knobs:</b> drag up or down, or use the mouse wheel. Shift while dragging gives fine control.
+        Double-click puts a knob back to its default.</li>
+    <li><b>Selection boxes:</b> click the arrows or use the mouse wheel (Shift: ten steps).</li>
+    <li>The display at the top shows the connection and what is going on.</li>
+  </ul>
+
+  <h2 id="backup">Backup</h2>
+  <div class="shots one">
+    <figure><a href="img/dr202-backup.png"><img src="img/dr202-backup.png" alt="Backup page" loading="lazy" /></a></figure>
+  </div>
+  <p><b>Making a backup</b> from the unit itself:</p>
+  <ul class="plain">
+    <li>Click <b>LISTEN FOR DUMP</b>.</li>
+    <li>On the DR-202 press <b>[MIDI]</b>, move to <b>BULK DUMP</b>, choose what to send with
+        <b>VALUE</b> and press <b>[TAP/ENTER]</b>.</li>
+    <li>When it is done, click <b>SAVE AS .SYX</b>.</li>
+  </ul>
+  <p>You can also let the editor ask for it with <b>ALL</b>, <b>KITS</b>, <b>SYSTEM</b> or
+     <b>SONGS AND PATTERNS</b>. Whether the DR-202 answers such a request still has to be confirmed.</p>
+  <p><b>Restoring:</b> click <b>OPEN .SYX</b>, put the DR-202 in MIDI mode with playback stopped, and
+     click <b>SEND TO DR-202</b>. This <b>overwrites</b> what is in the unit. If it does not arrive
+     well, choose a longer <b>DELAY</b>.</p>
+
+  <h2 id="data">Data</h2>
+  <div class="shots one">
+    <figure><a href="img/dr202-data.png"><img src="img/dr202-data.png" alt="Data page" loading="lazy" /></a></figure>
+  </div>
+  <p>Shows the bytes of the dump. <b>KITS</b>, <b>SYSTEM</b> and <b>SONGS</b> jump to that block.</p>
+  <p>To find out where a setting is stored: save a backup, change <b>one</b> thing on the DR-202, make
+     a new dump and click <b>COMPARE WITH .SYX</b> with the first file. The list shows the differences.</p>
+  <p>You can change a selected byte with <b>-16</b>, <b>-1</b>, <b>+1</b> and <b>+16</b>. Nobody knows
+     in advance what a byte does, so only do this when you have an unchanged backup.</p>
+
+  <h2 id="play">Play</h2>
+  <div class="shots one">
+    <figure><a href="img/dr202-play.png"><img src="img/dr202-play.png" alt="Play page" loading="lazy" /></a></figure>
+  </div>
+  <ul class="plain">
+    <li><b>Kit and song:</b> choose a preset or user kit, or a song (in Song mode).</li>
+    <li><b>Transport:</b> start, continue and stop work when SYNC MODE on the DR-202 is not INT.
+        <b>QUIET</b> silences all sound.</li>
+    <li><b>Realtime modify:</b> cutoff, resonance and decay for the bass or for each drum sound.</li>
+    <li><b>Effects, volume, pan and roll.</b> Pan applies to the part chosen under <b>SOUND</b>.</li>
+    <li><b>Pads:</b> click to play. <b>BASS</b> turns them into notes (choose the octave), <b>ROLL</b>
+        plays rolls.</li>
+  </ul>
+  <p>The editor cannot ask the DR-202 where its knobs are. They follow only what the unit sends when
+     you move something on it.</p>
+
+  <h2 id="trouble">If it does not work</h2>
+  <ul class="plain">
+    <li><b>No answer:</b> check power, both cables and the ports, and that SYS EXCLUS is the same on
+        both sides. Click the check line to test again.</li>
+    <li><b>Pads or kit choice do nothing:</b> check the channels on the MIDI page.</li>
+    <li><b>Sending a dump has no effect:</b> stop playback and put the DR-202 in MIDI mode.</li>
+    <li>The <b>LOG</b> on the MIDI page shows what is sent (TX) and received (RX).</li>
+  </ul>
+</main>
+
+<footer>
+  <p>Roland, Boss and DR-202 are trademarks of Roland Corporation. This site is not affiliated with Roland.</p>
+</footer>
+</body>
+</html>
