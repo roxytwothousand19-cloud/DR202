@@ -9,7 +9,7 @@ Lees eerst `..\RolandShared\CLAUDE.md`: die geldt ook voor dit project (stijl, p
 - Stijl: de default style (zie RolandShared) met het kleurenschema van de DR-202. Bron voor de kleuren: `docs\dr_202_top_main.jpg` en `docs\bossdr202.svg`.
 - Documentatie: `docs\midi-sysex.md` (samenvatting, lees die eerst) en `docs\DR-202_OM.pdf` (gescande handleiding, niet in git; pagina's renderen met `pdftoppm` uit `C:\Program Files\Calibre2\app\bin`).
 - Opzet: splits functionaliteit zoveel mogelijk in losse units; wat een andere editor kan gebruiken hoort in `RolandShared`.
-- Repository: https://codeberg.org/RamonvanderSluis/DR202 (branch `main`). Pushen alleen als de eigenaar erom vraagt.
+- Repository: https://github.com/roxytwothousand19-cloud/DR202 (branch `main`). Pushen alleen als de eigenaar erom vraagt.
 - Bouwen: zie README.md.
 
 ## Afwijkingen van RolandShared
