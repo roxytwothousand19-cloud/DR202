@@ -17,7 +17,14 @@ samenvatting staat in `docs\midi-sysex.md`.
 | BACKUP | Dump ontvangen of opvragen (alles of per blok), bewaren en openen als `.syx`, terugsturen | SysEx |
 | DATA | Bytes en tekst van de dump bekijken, een byte aanpassen, vergelijken met een bewaarde dump | SysEx |
 | PLAY | Kit en song kiezen, cutoff/resonance/decay (bas en per druminstrument), effecten, volume, pan, roll, transport, pads | CC, NRPN, program change |
-| MIDI | Poorten, device-ID, kanalen, verbindingstest, logboek | Identity Request |
+| MIDI | De gekozen poort, device-ID, kanalen, MIDI CHECK, NEXT PORT, logboek | Identity Request |
+
+**MIDI-paneel (MIDI SETUP).** Werkt zoals het MIDI-tabblad van de VSR-recorder (`uRolandWatch` en
+`TRolandMidiView` uit RolandShared): het zweeft midden boven de pagina's en opent bij het opstarten
+vanzelf als de DR-202 nog niet te bedienen is. Regels: MIDI port, MIDI OUT (TX), MIDI IN (RX) en DR-202
+answers. Een klik op de poortregel probeert de volgende poort met een ingang en een uitgang met dezelfde
+naam; een klik op een andere regel start een verse test. Zonder bewaarde poort kiest de editor bij het
+opstarten de eerste poort met `DR-202` in de naam.
 
 ### De indeling van de data uitzoeken
 1. Maak een dump (BACKUP) en bewaar hem.
@@ -35,7 +42,7 @@ De verschillen laten zien op welke adressen die instelling staat.
 
 De instellingen (poorten, device-ID, kanalen) staan in `DR202.ini` naast het programma.
 
-`DR202.exe -snap <voorvoegsel> [dump.syx [vergelijk.syx]]` schrijft elke pagina als PNG (alleen
+`DR202.exe -snap <voorvoegsel> [dump.syx [vergelijk.syx]]` schrijft elke pagina en het MIDI-paneel als PNG (alleen
 Lazarus), om het uiterlijk te controleren.
 
 ## Tests
@@ -58,9 +65,11 @@ De gedeelde delen (bulk dump, MIDI-berichten) test `RolandShared\tests\TestRolan
 | `uDr202Session` | Verbinding, ontvangen, opvragen en terugsturen (geen UI) |
 | `uDr202Settings`, `uDr202Theme` | Ini-bestand; kleurenschema |
 | `uDr202Page`, `uDr202Page*` | Een unit per pagina |
-| `uDr202Frame`, `uDr202Main` | Het hele scherm (in te bouwen in een ander programma); het venster |
+| `uDr202Frame`, `uDr202Main` | Het hele scherm met het MIDI-paneel (in te bouwen in een ander programma); het venster |
 
 ## Let op
+- Het MIDI-paneel kiest een poort die als ingang en als uitgang dezelfde naam heeft. Aparte in- en
+  uitgangen met verschillende namen zijn niet meer te kiezen.
 - **Nog niet met een echte DR-202 getest.** De dump is heen en terug getest via een virtuele
   MIDI-poort met zelfgemaakte data. Nog te controleren op het apparaat: of het op RQ1 antwoordt, de
   bytes van de Identity Reply, het device-ID, en of de pauze van 40 ms bij terugsturen genoeg is.

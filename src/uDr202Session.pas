@@ -17,12 +17,13 @@ uses
   System.SysUtils, System.Classes,
 {$ENDIF}
   uRolandSysEx, uRolandChannel, uRolandBulk, uRolandBulkTransfer, uMidiMessages,
-  uDr202SysEx, uDr202Settings;
+  uDr202SysEx, uDr202Settings, uRolandWatch;
 
 type
   TDr202Session = class
   private
     FChannel: TRolandChannel;
+    FWatch: TRolandWatch;
     FDump: TRolandBulkDump;
     FReceiver: TRolandBulkReceiver;
     FSender: TRolandBulkSender;
@@ -37,6 +38,7 @@ type
     procedure ChannelMidi(Sender: TObject; AOutgoing: Boolean; const ABytes: TBytes);
     procedure NextRequest;
     procedure SetStatus(const AValue: string);
+    function WatchOpen(Sender: TObject; const AInName, AOutName: string): Boolean;
   protected
     { Stuurt een bericht meteen naar het apparaat. Virtueel, zodat een test kan meelezen. }
     procedure Transmit(const AMsg: TBytes); virtual;
@@ -48,6 +50,9 @@ type
     { Opent de poorten uit Settings. False als dat niet lukt; Status zegt waarom. }
     function Connect: Boolean;
     procedure Disconnect;
+    { Verbindt bij het opstarten: de poorten uit Settings, of anders de eerste poort met 'DR-202' in
+      de naam. Daarna kiest Watch (het MIDI-paneel) de poort; die komt dan ook in Settings. }
+    procedure Start(ANowMs: Int64);
     function Connected: Boolean;
     { Neemt het device-ID uit Settings over in het kanaal. }
     procedure ApplySettings;
@@ -82,6 +87,8 @@ type
 
     property Dump: TRolandBulkDump read FDump;
     property Channel: TRolandChannel read FChannel;
+    { De bewaking van de verbinding voor het MIDI-paneel (poort, TX, RX, antwoord). }
+    property Watch: TRolandWatch read FWatch;
     property Status: string read FStatus;
     property Log: TStringList read FLog;
     { Telt op als de dump of de status verandert; de UI vergelijkt en tekent dan opnieuw. }
@@ -104,6 +111,8 @@ begin
   Settings := Dr202DefaultSettings;
   FChannel := TRolandChannel.Create(Dr202Profile, Dr202DeviceByte(Settings.DeviceId), 40, 'DR202');
   FChannel.OnMidi := ChannelMidi;
+  FWatch := TRolandWatch.Create(FChannel);
+  FWatch.OnOpen := WatchOpen;
   FDump := TRolandBulkDump.Create(Dr202Profile);
   FReceiver := TRolandBulkReceiver.Create(FDump);
   FSender := TRolandBulkSender.Create;
@@ -115,6 +124,7 @@ end;
 destructor TDr202Session.Destroy;
 begin
   FChannel.OnMidi := nil;
+  FWatch.Free;
   FChannel.Free;
   FNrpn.Free;
   FLog.Free;
@@ -133,6 +143,20 @@ end;
 procedure TDr202Session.ApplySettings;
 begin
   FChannel.DeviceId := Dr202DeviceByte(Settings.DeviceId);
+end;
+
+function TDr202Session.WatchOpen(Sender: TObject; const AInName, AOutName: string): Boolean;
+begin
+  Settings.InPort := AInName;
+  Settings.OutPort := AOutName;
+  Result := Connect;
+end;
+
+procedure TDr202Session.Start(ANowMs: Int64);
+begin
+  FWatch.SetPorts(Settings.InPort, Settings.OutPort);
+  if FWatch.PreferPort('DR-202') then
+    FWatch.Connect(ANowMs);
 end;
 
 function TDr202Session.Connect: Boolean;

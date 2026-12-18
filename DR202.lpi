@@ -45,6 +45,7 @@
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir);..\..\lazarus-packages\bgrabitmap\bgrabitmap"/>
       <OtherUnitFiles Value="src;..\RolandShared;..\RolandShared\style;..\RolandShared\controls;..\RolandShared\rtmidi\rtmidi-dll;..\..\lazarus-packages\bgrabitmap\bgrabitmap"/>
+      <Libraries Value="..\RolandShared\rtmidi\rtmidi-lib\$(TargetCPU)-$(TargetOS)"/>
       <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

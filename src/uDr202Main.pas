@@ -79,10 +79,11 @@ begin
       FSession.LoadDump(ParamStr(3));
     if ParamCount >= 4 then
       FFrame.DataPage.CompareWith(ParamStr(4));
-    FFrame.ShowPage(0);
+    FFrame.AutoShowChecks := False;
+    FFrame.ShowSnap(0);
   end
-  else if (FSession.Settings.InPort <> '') and (FSession.Settings.OutPort <> '') then
-    FSession.Connect;
+  else
+    FSession.Start(NowMs);
 
   FTimer := TTimer.Create(Self);
   if FSnapPrefix <> '' then
@@ -138,8 +139,8 @@ begin
     lImage.Free;
   end;
   Inc(FSnapPage);
-  if FSnapPage < DR202_PAGE_COUNT then
-    FFrame.ShowPage(FSnapPage)
+  if FSnapPage < FFrame.SnapCount then
+    FFrame.ShowSnap(FSnapPage)
   else
     Close;
 end;
