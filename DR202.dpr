@@ -10,6 +10,7 @@ uses
   uRolandSysEx in '..\RolandShared\uRolandSysEx.pas',
   uRolandChannel in '..\RolandShared\uRolandChannel.pas',
   uRolandConnection in '..\RolandShared\uRolandConnection.pas',
+  uRolandPaths in '..\RolandShared\uRolandPaths.pas',
   uRolandWatch in '..\RolandShared\uRolandWatch.pas',
   uRolandMidiCheck in '..\RolandShared\uRolandMidiCheck.pas',
   uRolandBulk in '..\RolandShared\uRolandBulk.pas',
