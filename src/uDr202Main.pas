@@ -18,7 +18,7 @@ uses
 {$ELSE}
   System.Classes, System.SysUtils, System.UITypes, FMX.Types, FMX.Forms, FMX.Graphics,
 {$ENDIF}
-  uTheme, uStylePlatform, uDr202Theme, uDr202Settings, uDr202Session, uDr202Frame;
+  uTheme, uStylePlatform, uDr202Theme, uDr202Settings, uDr202Session, uDr202Frame, uRolandPaths;
 
 type
   TDr202Form = class(TForm)
@@ -64,7 +64,7 @@ begin
   Position := TFormPosition.ScreenCenter;
 {$ENDIF}
 
-  FSettingsFile := ChangeFileExt(ParamStr(0), '.ini');
+  FSettingsFile := RolandIniName;
   FSession := TDr202Session.Create;
   FSession.Settings := LoadDr202Settings(FSettingsFile);
   FFrame := TDr202Frame.Create(Self);
